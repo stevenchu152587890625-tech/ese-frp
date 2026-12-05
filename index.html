@@ -170,35 +170,26 @@
       <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 class="text-base font-bold">🛒 蝦皮一次購足合併清單（已扣除現有 LA 元件、1k/10k 電阻、麵包板與杜邦線）</h3>
-            <p class="text-xs text-[var(--muted-foreground)]">直接勾選當採購清單用・純外購零件約 NT$ 360～520（兩人平分約 180～260 元/人）</p>
+            <h3 class="text-base font-bold">🛒 蝦皮一次購足合併清單（點編號即可一鍵複製貼上蝦皮搜尋）</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">已扣除現有 LA 元件、1k/10k 電阻、麵包板與杜邦線・純外購約 NT$ 360～520（兩人平分約 180～260 元/人）</p>
           </div>
-          <span class="text-xs font-mono px-2.5 py-1 rounded bg-[var(--accent)]">請全選 DIP 直插封裝！</span>
+          <div class="flex items-center gap-2">
+            <button id="copy-all-bom" class="text-xs px-3 py-1.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90 cursor-pointer">
+              📋 一鍵複製全部清單
+            </button>
+            <span class="text-xs font-mono px-2.5 py-1 rounded bg-[var(--accent)]">請全選 DIP 直插！</span>
+          </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
           <div class="rounded-lg border border-[var(--border)] p-3 space-y-2">
-            <div class="font-bold text-[var(--primary)]">A. 需外購 74LS 邏輯 IC（不含 LA 板已有元件）</div>
-            <div class="space-y-1.5" id="shop-ic-list">
-              <label class="flex items-center justify-between gap-2 cursor-pointer"><span class="flex items-center gap-2"><input type="checkbox" class="accent-[var(--primary)]"/> <code>74LS192</code> 可預載可逆計數器 ×6 (4用+2備)</span><span class="font-mono text-[var(--muted-foreground)]">120~210元</span></label>
-              <label class="flex items-center justify-between gap-2 cursor-pointer"><span class="flex items-center gap-2"><input type="checkbox" class="accent-[var(--primary)]"/> <code>74LS138</code> 3-to-8 解碼器 ×2</span><span class="font-mono text-[var(--muted-foreground)]">24~40元</span></label>
-              <label class="flex items-center justify-between gap-2 cursor-pointer"><span class="flex items-center gap-2"><input type="checkbox" class="accent-[var(--primary)]"/> <code>74LS74</code> 雙 D 正反器 ×2</span><span class="font-mono text-[var(--muted-foreground)]">24~36元</span></label>
-              <label class="flex items-center justify-between gap-2 cursor-pointer"><span class="flex items-center gap-2"><input type="checkbox" class="accent-[var(--primary)]"/> <code>74LS08</code> (AND) ×3 ＆ <code>74LS32</code> (OR) ×3</span><span class="font-mono text-[var(--muted-foreground)]">60~90元</span></label>
-              <label class="flex items-center justify-between gap-2 cursor-pointer"><span class="flex items-center gap-2"><input type="checkbox" class="accent-[var(--primary)]"/> <code>74LS04</code> (NOT) ×2（低態有效轉換）</span><span class="font-mono text-[var(--muted-foreground)]">20~30元</span></label>
-              <label class="flex items-center justify-between gap-2 cursor-pointer"><span class="flex items-center gap-2"><input type="checkbox" class="accent-[var(--primary)]"/> <code>74LS85</code> 4-bit 比較器 ×2（籃球領先燈備用）</span><span class="font-mono text-[var(--muted-foreground)]">25~40元</span></label>
-            </div>
+            <div class="font-bold text-[var(--primary)]">A. 需外購 74LS 邏輯 IC（點藍色標籤複製蝦皮關鍵字）</div>
+            <div class="space-y-2" id="shop-ic-list"></div>
           </div>
 
           <div class="rounded-lg border border-[var(--border)] p-3 space-y-2">
-            <div class="font-bold text-[var(--primary)]">B. 感測器、輸出、被動元件與耗材</div>
-            <div class="space-y-1.5" id="shop-misc-list">
-              <label class="flex items-center justify-between gap-2 cursor-pointer"><span class="flex items-center gap-2"><input type="checkbox" class="accent-[var(--primary)]"/> TCRT5000 紅外線車流模組 ×2（帶 LM393）</span><span class="font-mono text-[var(--muted-foreground)]">35~50元</span></label>
-              <label class="flex items-center justify-between gap-2 cursor-pointer"><span class="flex items-center gap-2"><input type="checkbox" class="accent-[var(--primary)]"/> 5V 有源蜂鳴器 ×2（通電就叫）</span><span class="font-mono text-[var(--muted-foreground)]">15~25元</span></label>
-              <label class="flex items-center justify-between gap-2 cursor-pointer"><span class="flex items-center gap-2"><input type="checkbox" class="accent-[var(--primary)]"/> 5mm 紅/黃/綠 LED 各10顆 ＋ 330Ω 限流電阻 ×20</span><span class="font-mono text-[var(--muted-foreground)]">25~40元</span></label>
-              <label class="flex items-center justify-between gap-2 cursor-pointer"><span class="flex items-center gap-2"><input type="checkbox" class="accent-[var(--primary)]"/> 0.1µF (104) 陶瓷電容 ×20 ＋ 1nF (102) ×5（抗雜訊+防競態）</span><span class="font-mono text-[var(--muted-foreground)]">20~30元</span></label>
-              <label class="flex items-center justify-between gap-2 cursor-pointer"><span class="flex items-center gap-2"><input type="checkbox" class="accent-[var(--primary)]"/> 微動按鍵 ×6 ＋ 8-pin 指撥開關 ×2</span><span class="font-mono text-[var(--muted-foreground)]">30~45元</span></label>
-              <label class="flex items-center justify-between gap-2 cursor-pointer"><span class="flex items-center gap-2"><input type="checkbox" class="accent-[var(--primary)]"/> （選配）共陽七段顯示器 ×2（籃球獨立24秒倒數用）</span><span class="font-mono text-[var(--muted-foreground)]">20~30元</span></label>
-            </div>
+            <div class="font-bold text-[var(--primary)]">B. 感測器、輸出與被動元件（點藍色標籤複製）</div>
+            <div class="space-y-2" id="shop-misc-list"></div>
           </div>
         </div>
       </div>
@@ -767,6 +758,84 @@
     document.getElementById('zoom-out').addEventListener('click', () => { zoomPct = Math.max(60, zoomPct - 20); renderCards(); });
     document.getElementById('zoom-reset').addEventListener('click', () => { zoomPct = 100; renderCards(); });
 
+    const shopICs = [
+      { code: '74LS192', copy: '74LS192 DIP', desc: '可預載可逆計數器 ×6 (4用+2備)', price: '120~210元' },
+      { code: '74LS138', copy: '74LS138 DIP', desc: '3-to-8 解碼器 ×2', price: '24~40元' },
+      { code: '74LS74', copy: '74LS74 DIP', desc: '雙 D 正反器 ×2', price: '24~36元' },
+      { code: '74LS08', copy: '74LS08 DIP', desc: 'AND 閘 ×3', price: '30~45元' },
+      { code: '74LS32', copy: '74LS32 DIP', desc: 'OR 閘 ×3', price: '30~45元' },
+      { code: '74LS04', copy: '74LS04 DIP', desc: 'NOT 反相器 ×2', price: '20~30元' },
+      { code: '74LS85', copy: '74LS85 DIP', desc: '4-bit 比較器 ×2（籃球備用）', price: '25~40元' }
+    ];
+    const shopMisc = [
+      { code: 'TCRT5000', copy: 'TCRT5000 紅外線模組', desc: '車流模組 ×2（帶 LM393）', price: '35~50元' },
+      { code: '5V有源蜂鳴器', copy: '5V 有源蜂鳴器', desc: '×2（通電即響）', price: '15~25元' },
+      { code: '5mm LED', copy: '5mm LED 紅 黃 綠', desc: '紅/黃/綠 各10顆', price: '15~25元' },
+      { code: '330Ω 電阻', copy: '330 電阻 1/4W', desc: '限流電阻 ×20', price: '10~15元' },
+      { code: '0.1uF (104)', copy: '0.1uF 104 陶瓷電容', desc: '去雜訊電容 ×20', price: '10~15元' },
+      { code: '1nF (102)', copy: '1nF 102 陶瓷電容', desc: '防競態 RC 延遲 ×5', price: '10~15元' },
+      { code: '6x6微動 / 8P指撥', copy: '6x6 微動開關', desc: '微動 ×6 ＋ 8P 指撥 ×2', price: '30~45元' },
+      { code: '共陽七段 (選配)', copy: '0.56吋 共陽 七段顯示器', desc: '×2（籃球獨立24秒用）', price: '20~30元' }
+    ];
+
+    function copyText(text, btnEl) {
+      const done = () => {
+        const orig = btnEl.innerHTML;
+        btnEl.innerHTML = '已複製 ✓';
+        btnEl.classList.add('bg-emerald-600', 'text-white', 'border-emerald-600');
+        setTimeout(() => {
+          btnEl.innerHTML = orig;
+          btnEl.classList.remove('bg-emerald-600', 'text-white', 'border-emerald-600');
+        }, 1200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      cb();
+    }
+
+    function renderShopList(elId, items) {
+      document.getElementById(elId).innerHTML = items.map(it => `
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0 flex-wrap">
+            <input type="checkbox" class="accent-[var(--primary)] shrink-0 cursor-pointer" />
+            <button type="button"
+              onclick="copyText('${it.copy.replace(/'/g, "\\'")}', this)"
+              title="點擊複製：${it.copy}"
+              class="font-mono font-semibold px-2 py-0.5 rounded border border-[var(--primary)]/40 bg-[var(--primary)]/10 text-[var(--primary)] hover:bg-[var(--primary)] hover:text-white transition-colors cursor-pointer whitespace-nowrap">
+              ${it.code} 📋
+            </button>
+            <span class="text-[var(--foreground)]">${it.desc}</span>
+          </div>
+          <span class="font-mono text-[var(--muted-foreground)] whitespace-nowrap shrink-0">${it.price}</span>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('copy-all-bom').addEventListener('click', function() {
+      const lines = [
+        '【方案 E ＋ 備用方案｜蝦皮採購清單（DIP直插）】',
+        ...shopICs.map(i => `- ${i.copy} : ${i.desc} (${i.price})`),
+        ...shopMisc.map(i => `- ${i.copy} : ${i.desc} (${i.price})`)
+      ].join('\n');
+      copyText(lines, this);
+    });
+
+    renderShopList('shop-ic-list', shopICs);
+    renderShopList('shop-misc-list', shopMisc);
     renderEval();
     renderCards();
   </script>
